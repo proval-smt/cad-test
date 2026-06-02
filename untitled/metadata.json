@@ -1,0 +1,6 @@
+{
+  "name": "Valve PDM System",
+  "description": "밸브 11대 핵심 스펙 관리 및 도면 검토 시스템",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

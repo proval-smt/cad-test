@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() { return request.auth != null; }
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+    
+    // Valve validation
+    function isValidValve(data) {
+      return data.valveId is string && data.valveId.size() <= 128
+        && data.bodySize is string && data.bodySize.size() <= 256
+        && data.portSize is string && data.portSize.size() <= 256
+        && data.trimDesign is string && data.trimDesign.size() <= 256
+        && data.trimType is string && data.trimType.size() <= 256
+        && data.ratingAndConnection is string && data.ratingAndConnection.size() <= 256
+        && data.materialBody is string && data.materialBody.size() <= 256
+        && data.materialTrim is string && data.materialTrim.size() <= 256
+        && data.materialStem is string && data.materialStem.size() <= 256
+        && data.materialPacking is string && data.materialPacking.size() <= 256
+        && data.bonnetType is string && data.bonnetType.size() <= 256
+        && data.actuatorModelNo is string && data.actuatorModelNo.size() <= 256;
+    }
+
+    match /valves/{valveId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidId(valveId) && isValidValve(incoming());
+      
+      // Update action: drawing upload only
+      allow update: if isSignedIn() && isValidValve(incoming()) && (
+        incoming().diff(existing()).affectedKeys().hasOnly(['drawingImageUrl'])
+      );
+      
+      allow delete: if false;
+    }
+  }
+}

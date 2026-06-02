@@ -1,0 +1,33 @@
+{
+  "entities": {
+    "valve": {
+      "title": "Valve",
+      "description": "Valve specifications",
+      "type": "object",
+      "properties": {
+        "valveId": { "type": "string" },
+        "bodySize": { "type": "string" },
+        "portSize": { "type": "string" },
+        "trimDesign": { "type": "string" },
+        "trimType": { "type": "string" },
+        "ratingAndConnection": { "type": "string" },
+        "materialBody": { "type": "string" },
+        "materialTrim": { "type": "string" },
+        "materialStem": { "type": "string" },
+        "materialPacking": { "type": "string" },
+        "bonnetType": { "type": "string" },
+        "actuatorModelNo": { "type": "string" },
+        "mfgNo": { "type": "string" },
+        "pdfUrl": { "type": "string" },
+        "drawingImageUrl": { "type": "string" }
+      },
+      "required": ["valveId"]
+    }
+  },
+  "firestore": {
+    "/valves/{valveId}": {
+      "schema": { "$ref": "#/entities/valve" },
+      "description": "Valve specifications collection"
+    }
+  }
+}
